@@ -1,50 +1,48 @@
-text = input("Enter a paragraph: ")
-password = input("Enter password: ")
+import math
 
-words = text.split()
-print("Word count:", len(words))
-print("Sentence count:", sum(text.count(x) for x in ".!?"))
+while True:
+    print("\n1. Prime Check")
+    print("2. Armstrong and Palindrome")
+    print("3. GCD and LCM")
+    print("4. Number Pyramid")
+    print("5. Exit")
 
-upper = lower = digit = special = space = 0
+    ch = int(input("Enter choice: "))
 
-for ch in text:
-    if ch.isupper():
-        upper += 1
-    elif ch.islower():
-        lower += 1
-    elif ch.isdigit():
-        digit += 1
-    elif ch.isspace():
-        space += 1
+    if ch == 1:
+        n = int(input("Enter number: "))
+        prime = True
+        for i in range(2, n):
+            if n % i == 0:
+                prime = False
+                break
+        print("Prime" if n > 1 and prime else "Not Prime")
+
+    elif ch == 2:
+        n = int(input("Enter number: "))
+        s = str(n)
+        total = sum(int(i) ** len(s) for i in s)
+        print("Armstrong" if total == n else "Not Armstrong")
+        print("Palindrome" if s == s[::-1] else "Not Palindrome")
+
+    elif ch == 3:
+        a = int(input("Enter first number: "))
+        b = int(input("Enter second number: "))
+        gcd = math.gcd(a, b)
+        lcm = abs(a * b) // gcd if gcd != 0 else 0
+        print("GCD =", gcd)
+        print("LCM =", lcm)
+
+    elif ch == 4:
+        n = int(input("Enter rows: "))
+        for i in range(1, n + 1):
+            for j in range(1, i + 1):
+                print(j, end=" ")
+            print()
+
+    elif ch == 5:
+        break
+
     else:
-        special += 1
-
-print("Uppercase:", upper)
-print("Lowercase:", lower)
-print("Digits:", digit)
-print("Special symbols:", special)
-print("Spaces:", space)
-
-print("Palindrome words:")
-for w in words:
-    if len(w) > 1 and w.lower() == w[::-1].lower():
-        print(w)
-
-print("Reversed words:", [w[::-1] for w in words])
-
-print("Masked paragraph:", text[:3] + "*" * max(0, len(text)-3))
-
-score = 0
-rules = [
-    len(password) >= 10,
-    any(c.isupper() for c in password) and any(c.islower() for c in password),
-    any(c.isdigit() for c in password),
-    any(not c.isalnum() and not c.isspace() for c in password),
-    " " not in password
-]
-
-for r in rules:
-    if r:
-        score += 1
-
-print("Password strength:", score, "/5")
+        print("Invalid choice")
+        continue
